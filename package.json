@@ -1,12 +1,19 @@
 {
-  "name": "jawad-portfolio",
-  "version": "0.1.0",
+  "name": "jawad-abduljawad-portfolio",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "verify": "node scripts/verify-site.mjs",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "analyze": "next experimental-analyze"
   },
   "dependencies": {
     "next": "16.2.10",
@@ -20,5 +27,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.19"
   }
 }
