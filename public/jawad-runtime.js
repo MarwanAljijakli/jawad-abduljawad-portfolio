@@ -84,7 +84,7 @@
   };
 
   const playMostVisibleVideo = () => {
-    if (document.hidden || prefersReducedMotion()) {
+    if (!mediaReady || document.hidden || prefersReducedMotion()) {
       videos.forEach(pauseVideo);
       return;
     }
@@ -114,7 +114,7 @@
     if (reduced) {
       visibleVideos = new Map();
       videos.forEach(unloadVideo);
-    } else {
+    } else if (mediaReady) {
       mediaBlocks
         .filter((block) => block.dataset.eager === "true")
         .forEach((block) => hydrateVideo(block.querySelector("[data-background-video]")));
@@ -129,17 +129,24 @@
   const activateBackgroundMedia = () => {
     mediaReady = true;
     if (!prefersReducedMotion()) {
-      refreshVisibleVideos();
       playMostVisibleVideo();
+      if (!visibleVideos.size) {
+        window.requestAnimationFrame(() => {
+          if (!visibleVideos.size) refreshVisibleVideos();
+          playMostVisibleVideo();
+        });
+      }
     }
   };
 
   const scheduleBackgroundMedia = () => {
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(activateBackgroundMedia, { timeout: 1200 });
-    } else {
-      window.setTimeout(activateBackgroundMedia, 350);
-    }
+    window.setTimeout(() => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(activateBackgroundMedia, { timeout: 800 });
+      } else {
+        activateBackgroundMedia();
+      }
+    }, 1400);
   };
 
   if (document.readyState === "complete") scheduleBackgroundMedia();
@@ -170,7 +177,7 @@
   if ("IntersectionObserver" in window) {
     const preloadObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting || prefersReducedMotion()) return;
+        if (!entry.isIntersecting || !mediaReady || prefersReducedMotion()) return;
         const video = entry.target.querySelector("[data-background-video]");
         if (video) hydrateVideo(video);
         preloadObserver.unobserve(entry.target);

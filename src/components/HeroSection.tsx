@@ -47,7 +47,7 @@ export function HeroSection({ locale }: Readonly<{ locale: Locale }>) {
 
         <div className="hero-proof" aria-label={locale === "ar" ? "أبرز الحقائق" : "Key proof points"}>
           {proofPoints.map((point) => (
-            <article key={point.label.en} data-reveal>
+            <article key={point.label.en}>
               <strong>{point.value}</strong>
               <div>
                 <span>{localize(point.label, locale)}</span>
