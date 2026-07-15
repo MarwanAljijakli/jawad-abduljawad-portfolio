@@ -51,9 +51,8 @@
     if (!video || !mediaReady || isHydrated(video) || prefersReducedMotion()) return;
     const source = video.querySelector("source[data-src]");
     if (!source || !source.dataset.src) return;
-    source.src = source.dataset.src;
+    video.src = source.dataset.src;
     video.dataset.hydrated = "true";
-    video.load();
   };
 
   const pauseVideo = (video) => {
@@ -66,6 +65,7 @@
     pauseVideo(video);
     const source = video.querySelector("source[data-src]");
     if (source) source.removeAttribute("src");
+    video.removeAttribute("src");
     delete video.dataset.hydrated;
     video.load();
   };
