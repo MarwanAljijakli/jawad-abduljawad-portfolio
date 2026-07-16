@@ -92,7 +92,7 @@ check(
 const [englishResponse, arabicResponse] = await Promise.all([get("/"), get("/ar")]);
 const [english, arabic] = await Promise.all([englishResponse.text(), arabicResponse.text()]);
 
-const fontPreloadPattern = /<link[^>]+rel="preload"[^>]+href="[^"]+\.woff2"[^>]*>/g;
+const fontPreloadPattern = /<link[^>]+rel="preload"[^>]+href="[^"]+\.woff2(?:\?[^"]*)?"[^>]*>/g;
 check("English preloads only Instrument Sans", count(english, fontPreloadPattern) === 1);
 check("Arabic route avoids eager IBM font preloads", count(arabic, fontPreloadPattern) === 1);
 
