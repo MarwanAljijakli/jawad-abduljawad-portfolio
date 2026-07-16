@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
 const baseUrl = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const expectedCanonical = (process.env.EXPECTED_SITE_URL || "https://jawad-hamdi-abduljawad.vercel.app").replace(/\/$/, "");
@@ -40,8 +41,60 @@ function linkHref(html, rel, hreflang) {
   return link?.match(/href=["']([^"']+)["']/i)?.[1] || "";
 }
 
+const [latinFontSource, arabicFontSource, englishLayoutSource, arabicLayoutSource, globalCssSource, englishOgSource] = await Promise.all([
+  readFile(new URL("../src/app/fonts.ts", import.meta.url), "utf8"),
+  readFile(new URL("../src/app/arabic-fonts.ts", import.meta.url), "utf8"),
+  readFile(new URL("../src/app/(english)/layout.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../src/app/(arabic)/layout.tsx", import.meta.url), "utf8"),
+  readFile(new URL("../src/app/globals.css", import.meta.url), "utf8"),
+  readFile(new URL("../src/app/(english)/opengraph-image.tsx", import.meta.url), "utf8"),
+]);
+
+check(
+  "Latin font matches Marwan",
+  latinFontSource.includes("Instrument_Sans") &&
+    latinFontSource.includes('variable: "--font-latin"') &&
+    latinFontSource.includes('display: "swap"') &&
+    !/Manrope|Syne/.test(latinFontSource),
+);
+check(
+  "Arabic font matches Marwan",
+  arabicFontSource.includes("IBM_Plex_Sans_Arabic") &&
+    arabicFontSource.includes('weight: ["400", "600"]') &&
+    arabicFontSource.includes('variable: "--font-arabic"') &&
+    arabicFontSource.includes('display: "swap"') &&
+    arabicFontSource.includes("preload: false") &&
+    !arabicFontSource.includes("Noto_Kufi_Arabic"),
+);
+check(
+  "English layout exposes the Latin font on html",
+  englishLayoutSource.includes('className={latinFont.variable}') && !englishLayoutSource.includes("bodyFont") && !englishLayoutSource.includes("displayFont"),
+);
+check(
+  "Arabic layout exposes both font families on html",
+  arabicLayoutSource.includes('[latinFont.variable, arabicFont.variable].join(" ")'),
+);
+check(
+  "Styles use only the Marwan font variables",
+  globalCssSource.includes("var(--font-latin)") &&
+    globalCssSource.includes("var(--font-arabic)") &&
+    !/--font-body|--font-display|--font-ar:|Courier New/.test(globalCssSource),
+);
+check(
+  "Mobile styles preserve the web fonts",
+  !/--font-(?:latin|arabic)\s*:/.test(globalCssSource),
+);
+check(
+  "English Open Graph art follows Marwan font fallback",
+  englishOgSource.includes('fontFamily: "sans-serif"') && !englishOgSource.includes("Arial"),
+);
+
 const [englishResponse, arabicResponse] = await Promise.all([get("/"), get("/ar")]);
 const [english, arabic] = await Promise.all([englishResponse.text(), arabicResponse.text()]);
+
+const fontPreloadPattern = /<link[^>]+rel="preload"[^>]+href="[^"]+\.woff2"[^>]*>/g;
+check("English preloads only Instrument Sans", count(english, fontPreloadPattern) === 1);
+check("Arabic route avoids eager IBM font preloads", count(arabic, fontPreloadPattern) === 1);
 
 check("English language and direction", /<html[^>]+lang="en"[^>]+dir="ltr"/.test(english));
 check("Arabic language and direction", /<html[^>]+lang="ar"[^>]+dir="rtl"/.test(arabic));

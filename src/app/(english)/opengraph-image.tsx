@@ -6,7 +6,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", background: "#f3f1ea", color: "#101318", padding: "64px", fontFamily: "Arial, sans-serif", position: "relative", overflow: "hidden" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: "#f3f1ea", color: "#101318", padding: "64px", fontFamily: "sans-serif", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(#10131816 1px, transparent 1px), linear-gradient(90deg, #10131816 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
       <div style={{ position: "absolute", width: 520, height: 520, border: "2px solid #2f5bff", borderRadius: 520, right: -90, top: 55 }} />
       <div style={{ position: "absolute", width: 320, height: 320, border: "1px solid #ff5a1f", borderRadius: 320, right: 10, top: 155 }} />

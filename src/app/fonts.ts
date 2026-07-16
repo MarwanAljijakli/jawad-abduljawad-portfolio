@@ -1,15 +1,7 @@
-import { Manrope, Syne } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 
-export const bodyFont = Manrope({
+export const latinFont = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-body",
-  display: "optional",
-  preload: false,
-});
-
-export const displayFont = Syne({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "optional",
-  preload: false,
+  variable: "--font-latin",
+  display: "swap",
 });

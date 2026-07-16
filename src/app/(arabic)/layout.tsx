@@ -3,6 +3,7 @@ import "../globals.css";
 import type { Metadata } from "next";
 
 import { arabicFont } from "../arabic-fonts";
+import { latinFont } from "../fonts";
 import { siteUrl } from "@/content/site";
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
@@ -11,12 +12,12 @@ const preferenceBootstrap = `(()=>{try{const d=document.documentElement;d.datase
 
 export default function ArabicRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={[latinFont.variable, arabicFont.variable].join(" ")} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/media/systems-field-poster.webp" as="image" type="image/webp" />
         <script dangerouslySetInnerHTML={{ __html: preferenceBootstrap }} />
       </head>
-      <body className={arabicFont.variable}>
+      <body>
         {children}
         <script src="/jawad-runtime.js" defer />
       </body>
