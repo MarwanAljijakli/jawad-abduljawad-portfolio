@@ -1,5 +1,5 @@
 type ProjectVisualProps = Readonly<{
-  variant: "platform" | "terminal" | "drone";
+  variant: "platform" | "security" | "terminal" | "drone";
 }>;
 
 function PlatformVisual() {
@@ -25,6 +25,25 @@ function PlatformVisual() {
       <div className="platform-footer">
         <span>FLOW</span><span>PERFORMANCE</span><span>UX</span>
       </div>
+    </div>
+  );
+}
+
+function SecurityVisual() {
+  return (
+    <div className="project-visual project-visual--terminal project-visual--security" aria-hidden="true">
+      <div className="terminal-head">
+        <span>kali@jawad:~/labs</span>
+        <div><i /><i /><i /></div>
+      </div>
+      <div className="terminal-body">
+        <p><b>$</b> nmap -sV target.lab</p>
+        <p className="terminal-muted">enumerate · inspect · validate</p>
+        <p><b>$</b> wireshark capture.pcap</p>
+        <pre>RECON → WEB TESTING → REPORT</pre>
+        <span className="terminal-cursor" />
+      </div>
+      <div className="terminal-status"><span>KALI / DEBIAN</span><span>CTF / eJPT TRACK</span></div>
     </div>
   );
 }
@@ -74,6 +93,7 @@ function DroneVisual() {
 }
 
 export function ProjectVisual({ variant }: ProjectVisualProps) {
+  if (variant === "security") return <SecurityVisual />;
   if (variant === "terminal") return <TerminalVisual />;
   if (variant === "drone") return <DroneVisual />;
   return <PlatformVisual />;

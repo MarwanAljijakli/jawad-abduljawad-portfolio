@@ -17,7 +17,7 @@ export function SiteHeader({ locale }: Readonly<{ locale: Locale }>) {
         <a className="wordmark" href="#top" aria-label={`${site.name} — ${localize(interfaceCopy.backToTop, locale)}`}>
           <span className="wordmark__name">{locale === "ar" ? "جواد" : "JAWAD"}</span>
           <span className="wordmark__descriptor">
-            {locale === "ar" ? "بيانات · برمجيات · أنظمة" : "DATA · CODE · SYSTEMS"}
+            {locale === "ar" ? "أمن سيبراني · LINUX · عتاد" : "SECURITY · LINUX · HARDWARE"}
           </span>
         </a>
 

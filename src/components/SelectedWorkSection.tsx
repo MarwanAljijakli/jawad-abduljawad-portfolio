@@ -4,6 +4,15 @@ import { SectionHeader } from "./SectionHeader";
 import { projects } from "@/content/profile";
 import { interfaceCopy, localize, text, type Locale } from "@/content/site";
 
+const projectOrder = {
+  "offensive-security": 0,
+  "racing-drone": 1,
+  cryptoco: 2,
+  "kau-gym": 3,
+} satisfies Record<(typeof projects)[number]["id"], number>;
+
+const orderedProjects = [...projects].sort((a, b) => projectOrder[a.id] - projectOrder[b.id]);
+
 export function SelectedWorkSection({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <section className="work-section section" id="work">
@@ -11,20 +20,20 @@ export function SelectedWorkSection({ locale }: Readonly<{ locale: Locale }>) {
         <SectionHeader
           locale={locale}
           index="02"
-          label={text("Selected work", "أعمال مختارة")}
+          label={text("Security & systems work", "أعمال الأمن والأنظمة")}
           title={text(
-            "Software, data and hardware—with the same standard: make it work.",
-            "برمجيات وبيانات وعتاد، بمعيار واحد: أن يعمل كل شيء فعلًا.",
+            "Evidence from the terminal to the hardware bench.",
+            "خبرة عملية من الطرفية إلى منصة العتاد.",
           )}
           summary={text(
-            "These projects show the range: a university product, a public Python package and a physical flight system.",
-            "هذه المشاريع توضح النطاق: منتج جامعي، وحزمة Python عامة، ونظام طيران مادي.",
+            "Security assessment leads the portfolio. Linux, automation and embedded hardware show how Jawad reads systems beyond a checklist.",
+            "يقود التقييم الأمني هذا الملف؛ ويُظهر Linux والأتمتة والعتاد المضمن كيف يقرأ جواد الأنظمة بما يتجاوز القوائم الجاهزة.",
           )}
           tone="dark"
         />
 
         <div className="project-list">
-          {projects.map((project) => (
+          {orderedProjects.map((project) => (
             <article className={`project-row project-row--${project.visual}`} key={project.id} data-reveal>
               <div className="project-row__visual">
                 <span className="project-row__index">{project.index}</span>

@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 import { site, siteUrl, type Locale } from "@/content/site";
 
 const descriptions = {
-  en: "Portfolio of Jawad Hamdi Abduljawad, a Computer Science student in Jeddah building across data analysis, software, cybersecurity, embedded systems and technical communities.",
-  ar: "الملف الشخصي لجواد حمدي عبد الجواد، طالب علوم حاسب في جدة يعمل في تحليل البيانات والبرمجيات والأمن السيبراني والأنظمة المضمنة والمجتمعات التقنية.",
+  en: "Cybersecurity, Linux and embedded-hardware portfolio featuring hands-on network and web assessment plus embedded and flight-control builds.",
+  ar: "ملف في الأمن السيبراني وأنظمة Linux والعتاد المضمن، يعرض تقييمًا عمليًا للشبكات وتطبيقات الويب إلى جانب بناء الأنظمة المضمنة والتحكم بالطيران.",
 } as const;
 
 const titles = {
-  en: `${site.name} — Data, software and systems`,
-  ar: `${site.nameArabic} — بيانات وبرمجيات وأنظمة`,
+  en: `${site.name} — Cybersecurity & Embedded Systems`,
+  ar: `${site.nameArabic} — الأمن السيبراني والأنظمة المضمنة`,
 } as const;
 
 export function buildMetadata(locale: Locale): Metadata {
@@ -26,8 +26,8 @@ export function buildMetadata(locale: Locale): Metadata {
     publisher: site.name,
     category: "technology",
     keywords: locale === "ar"
-      ? ["جواد عبد الجواد", "علوم الحاسب", "تحليل البيانات", "تطوير البرمجيات", "الأمن السيبراني", "الأنظمة المضمنة", "جدة"]
-      : ["Jawad Abduljawad", "computer science", "data analysis", "software development", "cybersecurity", "embedded systems", "Jeddah"],
+      ? ["جواد عبد الجواد", "الأمن السيبراني", "اختبار الاختراق", "تحليل الشبكات", "Linux", "Kali Linux", "الأنظمة المضمنة", "العتاد", "جدة"]
+      : ["Jawad Abduljawad", "cybersecurity", "penetration testing", "network analysis", "Linux", "Kali Linux", "embedded systems", "hardware", "Jeddah"],
     alternates: {
       canonical: path,
       languages: {

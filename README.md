@@ -1,6 +1,6 @@
 # Jawad Hamdi Abduljawad — Portfolio
 
-A bilingual, performance-first personal portfolio for Jawad Hamdi Abduljawad.
+A bilingual, performance-first cybersecurity and embedded-systems portfolio for Jawad Hamdi Abduljawad.
 
 ## Stack
 

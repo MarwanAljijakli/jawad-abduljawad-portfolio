@@ -15,11 +15,11 @@ export function RecognitionSection({ locale }: Readonly<{ locale: Locale }>) {
         <SectionHeader
           locale={locale}
           index="05"
-          label={text("Recognition", "الإنجازات")}
-          title={text("Three competitions. Three podiums.", "ثلاث مسابقات، وثلاث منصات تتويج.")}
+          label={text("Security & engineering results", "نتائج الأمن والهندسة")}
+          title={text("Security and engineering, proven under pressure.", "أمن وهندسة تحت ضغط المنافسة.")}
           summary={text(
-            "The disciplines change—game development, flight engineering and cybersecurity—but the habit stays the same: build, test and deliver under pressure.",
-            "تتغير التخصصات بين تطوير الألعاب وهندسة الطيران والأمن السيبراني، لكن العادة واحدة: بناء واختبار وتسليم تحت الضغط.",
+            "A CTF podium, a drone-engineering win and a game-jam win show the same pattern: analyze quickly, build deliberately and deliver.",
+            "منصة تتويج في CTF، وفوز في هندسة الطائرات، وفوز في تحدي ألعاب؛ ثلاث تجارب تجمع سرعة التحليل ودقة البناء والتسليم.",
           )}
           tone="dark"
         />

@@ -9,11 +9,11 @@ export function LeadershipSection({ locale }: Readonly<{ locale: Locale }>) {
         <SectionHeader
           locale={locale}
           index="04"
-          label={text("Leadership", "القيادة")}
-          title={text("Leadership is another way I build.", "القيادة عندي طريقة أخرى للبناء.")}
+          label={text("Technical leadership", "القيادة التقنية")}
+          title={text("Turning technical discipline into team capability.", "تحويل الانضباط التقني إلى قدرة جماعية.")}
           summary={text(
-            "Two current technical-community roles, both focused on making workshops, projects and events move from an idea into action.",
-            "دوران حاليان في قيادة مجتمعات تقنية، يركزان على تحويل ورش العمل والمشاريع والفعاليات من فكرة إلى تنفيذ.",
+            "Two current vice-president roles focused on technical operations, workshops, projects and the teams that move them into action.",
+            "دوران حاليان كنائب رئيس، يركزان على العمليات التقنية وورش العمل والمشاريع والفرق التي تحولها إلى تنفيذ.",
           )}
         />
 

@@ -14,11 +14,11 @@ export function CapabilitiesSection({ locale }: Readonly<{ locale: Locale }>) {
         <SectionHeader
           locale={locale}
           index="03"
-          label={text("Range", "المجالات")}
-          title={text("One toolkit. Six kinds of problems.", "صندوق أدوات واحد، وستة أنواع من المسائل.")}
+          label={text("Security toolkit", "العدة الأمنية")}
+          title={text("Built for reconnaissance, analysis and hardware control.", "عدة تقنية للاستطلاع والتحليل والتحكم بالعتاد.")}
           summary={text(
-            "Jawad's work crosses disciplines without pretending they are the same. Each one adds a different way to think.",
-            "يتنقل عمل جواد بين تخصصات مختلفة دون خلطها؛ كل مجال يضيف طريقة أخرى للتفكير.",
+            "Security and systems come first. Software and data support the investigation, automation and reporting around them.",
+            "الأمن والأنظمة هما الأساس؛ وتدعم البرمجة والبيانات أعمال الفحص والأتمتة والتوثيق.",
           )}
         />
 

@@ -27,8 +27,8 @@ export const site = {
   email: "jawadhamdiabduljawad@gmail.com",
   location: text("Jeddah", "جدة"),
   role: text(
-    "Computer Science student building across data, software and systems",
-    "طالب علوم حاسب يعمل عبر البيانات والبرمجيات والأنظمة",
+    "Cybersecurity · Linux systems · Embedded hardware",
+    "الأمن السيبراني · أنظمة Linux · العتاد المضمن",
   ),
   social: {
     github: "https://github.com/JawadAbduljawad",
@@ -41,10 +41,10 @@ export const site = {
 export const localePath = (locale: Locale) => (locale === "ar" ? "/ar" : "/");
 
 export const navItems = [
-  { href: "#work", label: text("Work", "الأعمال") },
-  { href: "#range", label: text("Range", "المجالات") },
+  { href: "#work", label: text("Security work", "العمل الأمني") },
+  { href: "#range", label: text("Capabilities", "القدرات") },
   { href: "#leadership", label: text("Leadership", "القيادة") },
-  { href: "#recognition", label: text("Recognition", "الإنجازات") },
+  { href: "#recognition", label: text("Results", "النتائج") },
   { href: "#contact", label: text("Contact", "التواصل") },
 ] as const;
 
@@ -57,8 +57,8 @@ export const interfaceCopy = {
   motion: text("Reduce background motion", "تقليل حركة الخلفيات"),
   motionActive: text("Restore background motion", "إعادة حركة الخلفيات"),
   language: text("View this page in Arabic", "عرض هذه الصفحة بالإنجليزية"),
-  explore: text("Explore selected work", "استكشف الأعمال المختارة"),
-  contact: text("Start a conversation", "ابدأ محادثة"),
+  explore: text("Explore security work", "استكشف العمل الأمني"),
+  contact: text("Discuss a security problem", "ناقش تحديًا أمنيًا"),
   external: text("Opens in a new tab", "يفتح في علامة تبويب جديدة"),
   source: text("View source", "عرض المصدر"),
   package: text("View package", "عرض الحزمة"),

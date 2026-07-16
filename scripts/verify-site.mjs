@@ -54,6 +54,70 @@ check("Two leadership roles are present", count(english, /Vice President, Tech D
 check("eJPT is explicitly in progress", english.includes("In progress") && english.includes("eLearnSecurity Junior Penetration Tester") && arabic.includes("قيد الدراسة"));
 check("KAUST claim is limited to advanced stage", english.includes("Advanced stage") && !/completed[^<]{0,80}KAUST|KAUST[^<]{0,80}completed/i.test(english));
 check("Public project links are present", english.includes("https://github.com/JawadAbduljawad/CryptoCo-py") && english.includes("https://pypi.org/project/cryptoco-py/"));
+check(
+  "English hero leads with cybersecurity and hardware",
+  english.includes("I test systems for weakness—and build hardware for control.") &&
+    english.includes("Cybersecurity · Linux · Embedded hardware"),
+);
+check(
+  "Arabic hero leads with cybersecurity and hardware",
+  arabic.includes("أختبر الأنظمة بحثًا عن نقاط الضعف، وأبني العتاد للتحكم.") &&
+    arabic.includes("الأمن السيبراني · Linux · العتاد المضمن"),
+);
+check(
+  "Header identity is security-first in both locales",
+  english.includes("SECURITY · LINUX · HARDWARE") &&
+    arabic.includes("أمن سيبراني · LINUX · عتاد"),
+);
+check(
+  "Security practice exposes the CV-backed toolkit",
+  ["Nmap", "Wireshark", "Burp Suite", "Netcat", "Metasploit basics", "Kali", "Debian"].every((value) => english.includes(value)),
+);
+check(
+  "Hardware practice exposes the CV-backed toolkit",
+  ["Arduino", "ESP32", "Flight control", "Racing Drone System"].every((value) => english.includes(value)),
+);
+check(
+  "Cybersecurity work is shown before supporting projects",
+  english.indexOf("Security Assessment Lab") < english.indexOf("Racing Drone System") &&
+    english.indexOf("Racing Drone System") < english.indexOf("CryptoCo-py") &&
+    english.indexOf("CryptoCo-py") < english.indexOf("KAU Gym App"),
+);
+check(
+  "Security result leads recognition",
+  english.lastIndexOf("TechHub Capture The Flag") < english.lastIndexOf("SAQIR Drone Challenge") &&
+    english.lastIndexOf("SAQIR Drone Challenge") < english.lastIndexOf("GameOn Game Jam"),
+);
+check(
+  "eJPT training leads the learning timeline",
+  english.indexOf("eLearnSecurity Junior Penetration Tester") < english.indexOf("BSc in Computer Science"),
+);
+check(
+  "Metadata is cybersecurity and hardware first",
+  english.includes("Cybersecurity &amp; Embedded Systems") &&
+    arabic.includes("الأمن السيبراني والأنظمة المضمنة") &&
+    metaContent(english, "name", "description").startsWith("Cybersecurity, Linux") &&
+    metaContent(arabic, "name", "description").startsWith("ملف في الأمن السيبراني"),
+);
+
+const oldPositioning = [
+  "From datasets to drones",
+  "DATA · CODE · SYSTEMS",
+  "Data, software and systems",
+  "من البيانات إلى الطائرات",
+  "بيانات · برمجيات · أنظمة",
+  "بيانات وبرمجيات وأنظمة",
+];
+check(
+  "Legacy data-first positioning is gone",
+  oldPositioning.every((value) => !english.includes(value) && !arabic.includes(value)),
+  oldPositioning.filter((value) => english.includes(value) || arabic.includes(value)).join(", "),
+);
+check(
+  "eJPT is never represented as completed or certified",
+  !/(?:certified|completed)[^<]{0,80}eJPT|eJPT[^<]{0,80}(?:certified|completed)/i.test(english) &&
+    !/(?:معتمد|شهادة مكتملة)[^<]{0,80}eJPT|eJPT[^<]{0,80}(?:معتمد|شهادة مكتملة)/i.test(arabic),
+);
 
 const forbidden = [
   "Marwan",
@@ -97,6 +161,12 @@ for (const [label, html] of [["English", english], ["Arabic", arabic]]) {
   }
   check(`${label} JSON-LD is valid`, graph.length === 3);
   check(`${label} JSON-LD includes Person`, graph.some((entry) => entry["@type"] === "Person"));
+  const person = graph.find((entry) => entry["@type"] === "Person");
+  check(
+    `${label} JSON-LD is cybersecurity-first`,
+    ["Cybersecurity", "Penetration testing", "Network analysis", "Linux security", "Embedded systems", "Hardware integration"]
+      .every((topic) => person?.knowsAbout?.includes(topic)),
+  );
   check(`${label} JSON-LD contains no telephone`, !jsonText?.includes("telephone"));
   const ogImage = metaContent(html, "property", "og:image");
   check(`${label} exposes an OG image`, Boolean(ogImage));
@@ -115,6 +185,14 @@ for (const header of ["x-content-type-options", "x-frame-options", "referrer-pol
 
 const utilityPaths = ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/icon.svg", "/jawad-runtime.js"];
 for (const path of utilityPaths) await get(path);
+
+const manifestResponse = await fetch(`${baseUrl}/manifest.webmanifest`);
+const manifest = await manifestResponse.json();
+check(
+  "Manifest is cybersecurity and hardware first",
+  /cybersecurity/i.test(manifest.description || "") &&
+    /embedded hardware/i.test(manifest.description || ""),
+);
 
 const runtimeResponse = await fetch(`${baseUrl}/jawad-runtime.js`);
 const runtime = await runtimeResponse.text();

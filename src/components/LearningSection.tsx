@@ -3,6 +3,16 @@ import { SectionHeader } from "./SectionHeader";
 import { learning } from "@/content/profile";
 import { localize, text, type Locale } from "@/content/site";
 
+const learningOrder = {
+  ejpt: 0,
+  bsc: 1,
+  "racing-drone": 2,
+  "kaust-ai": 3,
+  cs50: 4,
+} satisfies Record<(typeof learning)[number]["id"], number>;
+
+const orderedLearning = [...learning].sort((a, b) => learningOrder[a.id] - learningOrder[b.id]);
+
 export function LearningSection({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <section className="learning-section section section--cinematic" id="learning">
@@ -15,17 +25,17 @@ export function LearningSection({ locale }: Readonly<{ locale: Locale }>) {
         <SectionHeader
           locale={locale}
           index="06"
-          label={text("Education & training", "التعليم والتدريب")}
-          title={text("The field changes. The learning does not stop.", "المجال يتغير، والتعلّم لا يتوقف.")}
+          label={text("Security training & systems education", "التدريب الأمني وتعليم الأنظمة")}
+          title={text("The learning path starts with security and systems.", "مسار التعلم يبدأ من الأمن والأنظمة.")}
           summary={text(
-            "Current study is shown as current study—no inflated certificates, no blurred status.",
-            "تُعرض الدراسة الحالية كما هي: بلا شهادات مضخمة أو حالات غير واضحة.",
+            "eJPT is currently in progress, focused on networking, penetration-testing methodology and reporting—supported by Computer Science study and hands-on systems work.",
+            "دراسة eJPT مستمرة حاليًا، وتركز على الشبكات ومنهجية اختبار الاختراق والتقارير، إلى جانب دراسة علوم الحاسب والعمل العملي على الأنظمة.",
           )}
           tone="dark"
         />
 
         <div className="learning-timeline">
-          {learning.map((item, index) => (
+          {orderedLearning.map((item, index) => (
             <article className="learning-item" key={item.id} data-reveal>
               <div className="learning-item__index">
                 <span>{String(index + 1).padStart(2, "0")}</span>
